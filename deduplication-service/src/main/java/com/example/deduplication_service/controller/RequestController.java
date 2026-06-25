@@ -17,7 +17,7 @@ public class RequestController {
         this.requestService = requestService;
     }
 
-    // Подать запрос — принимает произвольный JSON как строку
+    // Подать запрос, принимает произвольный JSON как строку
     @PostMapping
     public ResponseEntity<RequestResponseDTO> submit(@RequestBody String payload) {
         return ResponseEntity.ok(requestService.submitRequest(payload));
