@@ -23,8 +23,8 @@ public interface RequestStatusRepository extends JpaRepository<RequestStatus, Lo
     @Query("""
         SELECT rs.request FROM RequestStatus rs
         WHERE rs.status = :status
-        AND rs.createdAt = (
-            SELECT MAX(rs2.createdAt) FROM RequestStatus rs2
+        AND rs.id = (
+            SELECT MAX(rs2.id) FROM RequestStatus rs2
             WHERE rs2.request = rs.request
         )
     """)

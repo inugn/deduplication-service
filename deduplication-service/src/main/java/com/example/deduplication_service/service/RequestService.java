@@ -32,11 +32,11 @@ public class RequestService {
         // Вычисляем хеш от содержимого запроса
         String hash = computeHash(payload);
 
-        // Ищем активный запрос с таким же хешем (дедупликация)
+        // Ищем активный запрос с таким же хешем
         Optional<Request> existing = requestRepository.findActiveByPayloadHash(hash);
 
         if (existing.isPresent()) {
-            // Дубликат найден — увеличиваем счётчик и возвращаем существующий id
+            // Дубликат найден
             Request duplicate = existing.get();
             duplicate.setDuplicateCount(duplicate.getDuplicateCount() + 1);
             requestRepository.save(duplicate);
@@ -49,13 +49,11 @@ public class RequestService {
             );
         }
 
-        // Новый запрос — создаём и сохраняем
         Request request = new Request();
         request.setPayload(payload);
         request.setPayloadHash(hash);
         requestRepository.save(request);
 
-        // Создаём первый статус ACCEPTED
         RequestStatus status = new RequestStatus();
         status.setRequest(request);
         status.setStatus(RequestStatus.Status.ACCEPTED);
