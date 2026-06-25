@@ -18,33 +18,46 @@ public class RequestScheduler {
         this.requestStatusRepository = requestStatusRepository;
     }
 
-    @Scheduled(fixedDelay = 5000)
+    @Scheduled(fixedDelay = 3000)
     @Transactional
-    public void processRequests() {
+    public void processAccepted() {
         List<Request> requests = requestStatusRepository
                 .findRequestsByLatestStatus(RequestStatus.Status.ACCEPTED);
-
         for (Request request : requests) {
-            processRequest(request);
+            addStatus(request, RequestStatus.Status.VALIDATING);
         }
     }
 
-    private void processRequest(Request request) {
-        try {
-            addStatus(request, RequestStatus.Status.VALIDATING);
-            Thread.sleep(3000);
-
+    @Scheduled(fixedDelay = 3000)
+    @Transactional
+    public void processValidating() throws InterruptedException {
+        List<Request> requests = requestStatusRepository
+                .findRequestsByLatestStatus(RequestStatus.Status.VALIDATING);
+        for (Request request : requests) {
+            Thread.sleep(4000);
             addStatus(request, RequestStatus.Status.PROCESSING);
+        }
+    }
+
+    @Scheduled(fixedDelay = 3000)
+    @Transactional
+    public void processProcessing() throws InterruptedException {
+        List<Request> requests = requestStatusRepository
+                .findRequestsByLatestStatus(RequestStatus.Status.PROCESSING);
+        for (Request request : requests) {
             Thread.sleep(5000);
-
             addStatus(request, RequestStatus.Status.FINALIZING);
-            Thread.sleep(3000);
+        }
+    }
 
+    @Scheduled(fixedDelay = 3000)
+    @Transactional
+    public void processFinalizing() throws InterruptedException {
+        List<Request> requests = requestStatusRepository
+                .findRequestsByLatestStatus(RequestStatus.Status.FINALIZING);
+        for (Request request : requests) {
+            Thread.sleep(4000);
             addStatus(request, RequestStatus.Status.COMPLETED);
-
-        } catch (InterruptedException e) {
-            addStatus(request, RequestStatus.Status.FAILED);
-            Thread.currentThread().interrupt();
         }
     }
 
