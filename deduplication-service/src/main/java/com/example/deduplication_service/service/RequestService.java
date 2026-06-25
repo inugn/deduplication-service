@@ -18,7 +18,6 @@ import java.util.Optional;
 @Service
 public class RequestService {
 
-
     private final RequestRepository requestRepository;
     private final RequestStatusRepository requestStatusRepository;
 
