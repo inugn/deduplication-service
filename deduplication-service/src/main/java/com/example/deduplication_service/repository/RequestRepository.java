@@ -20,8 +20,8 @@ public interface RequestRepository extends JpaRepository<Request, UUID>{
                 com.example.deduplication_service.model.RequestStatus.Status.COMPLETED,
                 com.example.deduplication_service.model.RequestStatus.Status.FAILED
             )
-            AND rs.createdAt = (
-                SELECT MAX(rs2.createdAt) FROM RequestStatus rs2
+            AND rs.id = (
+                SELECT MAX(rs2.id) FROM RequestStatus rs2
                 WHERE rs2.request = r
             )
         )
